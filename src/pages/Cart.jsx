@@ -1,9 +1,34 @@
 const Cart = ({ cartItems, setCartItems}) =>{
-  const totalPrice = cartItems.reduce(
-    (total, item) => total+item.price,0
-  )
+
+
+ const totalPrice = cartItems.reduce(
+  (total, item) => total + item.price * item.quantity,
+  0
+);  
+
   const removeFromCart = (id) => {
   const updatedCart = cartItems.filter((item) => item.id !== id);
+  setCartItems(updatedCart);
+};
+const increaseQuantity = (id) => {
+  const updatedCart = cartItems.map((item) =>
+    item.id === id
+      ? { ...item, quantity: item.quantity + 1 }
+      : item
+  );
+
+  setCartItems(updatedCart);
+};
+
+const decreaseQuantity = (id) => {
+  const updatedCart = cartItems
+    .map((item) =>
+      item.id === id
+        ? { ...item, quantity: item.quantity - 1 }
+        : item
+    )
+    .filter((item) => item.quantity > 0);
+
   setCartItems(updatedCart);
 };
   return (
@@ -31,32 +56,59 @@ const Cart = ({ cartItems, setCartItems}) =>{
                   alt={item.name}
                   className="w-24 h-24 object-cover rounded-lg"
                 />
-
-
-{/* <button
-  onClick={() => removeFromCart(item.id)}
-  className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600"
->
-  Remove
-</button> */}
                 <div>
-                  <h2 className="text-xl font-bold">
-                    {item.name}
-                  </h2>
 
-                  <p className="text-green-700 font-semibold">
-                    ₹{item.price}
-                  </p>
+
+                  <h2 className="text-xl font-bold">
+    {item.name}
+  </h2>
+
+  <p className="text-green-700 font-semibold">
+    ₹{item.price}
+  </p>
+
+  <div className="flex items-center gap-3 mt-3">
+
+  <button
+    onClick={() => decreaseQuantity(item.id)}
+    className="bg-gray-300 px-3 py-1 rounded hover:bg-gray-400"
+  >
+    −
+  </button>
+
+  <span className="font-bold text-lg">
+    {item.quantity}
+  </span>
+
+  <button
+    onClick={() => increaseQuantity(item.id)}
+    className="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800"
+  >
+    +
+  </button>
+
+</div>
+
+  <p className="font-bold">
+    Subtotal: ₹{item.price * item.quantity}
+  </p>
+
+
                 </div>
-                <button
+                {/* <button
   onClick={() => removeFromCart(item.id)}
   className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 "
 >
   Remove
-</button>
+</button> */}
+
               </div>
+              
             </div>
-          ))}
+            
+          ))
+          }
+          
    
           <div className="flex justify-between items-center border-t pt-6 mt-8">
             <h2 className="text-2xl font-bold">

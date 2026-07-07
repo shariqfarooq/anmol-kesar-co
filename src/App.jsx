@@ -29,7 +29,14 @@ function App() {
         }
       />
 
-      <Route path="/shop" element={<Shop />} />
+      <Route
+  path="/shop"
+  element={
+    <Shop
+      setCartItems={setCartItems}
+    />
+  }
+/>
 
       <Route
   path="/cart"

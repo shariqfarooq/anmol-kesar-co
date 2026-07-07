@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 const ProductCard = ({product, setCartItems}) => {
   return (
     <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
@@ -45,7 +46,27 @@ const ProductCard = ({product, setCartItems}) => {
   <p className="text-green-700 font-bold text-lg mt-2">
     ₹ {product.price}
   </p>
-        <button   onClick={() => setCartItems((prevItems) => [...prevItems, product])} className="w-full bg-green-700 text-white py-3 rounded-xl mt-5 hover:bg-green-800 transition">
+  
+        <button   onClick={() => {
+    setCartItems((prevItems) => {
+      const existingItem = prevItems.find(
+        (item) => item.id === product.id
+      );
+
+      if (existingItem) {
+        return prevItems.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...prevItems, { ...product, quantity: 1 }];
+    });
+      toast.success(`${product.name} added to cart!`);
+  }}
+  className="w-full bg-green-700 text-white py-3 rounded-xl mt-5 hover:bg-green-800 transition"
+>
           Add to Cart
         </button>
 
