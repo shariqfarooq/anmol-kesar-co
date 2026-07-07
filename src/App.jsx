@@ -6,6 +6,7 @@ import Shop from "./pages/Shop";
 import Cart from "./pages/Cart";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
   const [cartItems, setCartItems] = useState(()=>{
@@ -39,7 +40,17 @@ function App() {
       <Route path="/about" element={<About />} />
 
       <Route path="/contact" element={<Contact />} />
+      <Route
+  path="/product/:id"
+  element={
+    <ProductDetails
+      cartItems={cartItems}
+      setCartItems={setCartItems}
+    />
+  }
+/>
     </Routes>
+    
   );
 }
 

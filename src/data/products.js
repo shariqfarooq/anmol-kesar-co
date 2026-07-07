@@ -11,6 +11,8 @@ const products = [
     image: almonds,
     price: 1200,
     rating: 4.9,
+      description:
+    "Premium Kashmiri almonds rich in protein, healthy fats, and essential nutrients."
   },
   {
     id: 2,
@@ -18,6 +20,8 @@ const products = [
     image: walnuts,
     price: 400,
     rating: 4.8,
+    description:
+  "Fresh Kashmiri walnuts with a rich taste and high nutritional value."
   },
   {
     id: 3,
@@ -25,6 +29,8 @@ const products = [
     image: saffron,
     price: 350,
     rating: 5.0,
+    description:
+  "Pure Grade A Kashmiri saffron with a rich aroma and vibrant color."
   },
     {
     id: 4,
@@ -32,6 +38,8 @@ const products = [
     image: pista,
     price: 500,
     rating: 5.0,
+       description:
+  "Pure Grade A Pistacho with crispy."
 },
 {
  id: 5,
@@ -39,6 +47,8 @@ const products = [
     image: honey,
     price: 1000,
     rating: 5.0,
+       description:
+  "Pure Grade A Kashmiri Honey with good taste and  vibrant color."
 },
 ];
 
