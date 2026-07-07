@@ -1,0 +1,36 @@
+
+const ProductCard = ({product, setCartItems}) => {
+  return (
+    <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+
+      <img
+        src={product.image}
+        alt={product.name}
+        className="w-full h-56 object-cover"
+      />
+
+      <div className="p-5">
+
+        <p className="text-yellow-500 font-semibold">
+          ⭐ {product.rating}
+        </p>
+
+        <h3 className="text-xl font-bold mt-2">
+          {product.name}
+        </h3>
+
+        <p className="text-green-700 font-bold text-lg mt-2">
+          ₹ {product.price}
+        </p>
+
+        <button   onClick={() => setCartItems((prevItems) => [...prevItems, product])} className="w-full bg-green-700 text-white py-3 rounded-xl mt-5 hover:bg-green-800 transition">
+          Add to Cart
+        </button>
+
+      </div>
+
+    </div>
+  );
+};
+
+export default ProductCard;
