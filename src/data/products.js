@@ -12,7 +12,8 @@ const products = [
     price: 1200,
     rating: 4.9,
       description:
-    "Premium Kashmiri almonds rich in protein, healthy fats, and essential nutrients."
+    "Premium Kashmiri almonds rich in protein, healthy fats, and essential nutrients.",
+    category: "Dry Fruits",
   },
   {
     id: 2,
@@ -21,7 +22,8 @@ const products = [
     price: 400,
     rating: 4.8,
     description:
-  "Fresh Kashmiri walnuts with a rich taste and high nutritional value."
+  "Fresh Kashmiri walnuts with a rich taste and high nutritional value.",
+  category: "Dry Fruits",
   },
   {
     id: 3,
@@ -30,7 +32,9 @@ const products = [
     price: 350,
     rating: 5.0,
     description:
-  "Pure Grade A Kashmiri saffron with a rich aroma and vibrant color."
+  "Pure Grade A Kashmiri saffron with a rich aroma and vibrant color.",
+    category: "Saffron",
+
   },
     {
     id: 4,
@@ -39,7 +43,8 @@ const products = [
     price: 500,
     rating: 5.0,
        description:
-  "Pure Grade A Pistacho with crispy."
+  "Pure Grade A Pistacho with crispy.",
+  category: "Dry Fruits",
 },
 {
  id: 5,
@@ -48,7 +53,9 @@ const products = [
     price: 1000,
     rating: 5.0,
        description:
-  "Pure Grade A Kashmiri Honey with good taste and  vibrant color."
+  "Pure Grade A Kashmiri Honey with good taste and  vibrant color.",
+    category: "Honey",
+
 },
 ];
 

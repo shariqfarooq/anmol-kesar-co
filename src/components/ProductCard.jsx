@@ -1,6 +1,25 @@
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
-const ProductCard = ({product, setCartItems}) => {
+import { FaHeart, FaRegHeart } from "react-icons/fa";
+const ProductCard = ({
+  product,
+  setCartItems,
+  wishlist,
+  setWishlist,
+}) => {
+  const isWishlisted = wishlist.some(
+  (item) => item.id === product.id
+);
+
+const toggleWishlist = () => {
+  if (isWishlisted) {
+    setWishlist(
+      wishlist.filter((item) => item.id !== product.id)
+    );
+  } else {
+    setWishlist([...wishlist, product]);
+  }
+};
   return (
     <div className="bg-white rounded-2xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
 
@@ -23,13 +42,26 @@ const ProductCard = ({product, setCartItems}) => {
         <p className="text-green-700 font-bold text-lg mt-2">
           ₹ {product.price}
         </p> */}
-<Link to={`/product/${product.id}`}>
-  <img
-    src={product.image}
-    alt={product.name}
-    className="w-full h-56 object-cover"
-  />
-</Link>
+<div className="relative">
+  <Link to={`/product/${product.id}`}>
+    <img
+      src={product.image}
+      alt={product.name}
+      className="w-full h-56 object-cover"
+    />
+  </Link>
+
+  <button
+    onClick={toggleWishlist}
+    className="absolute top-3 right-3 bg-white p-2 rounded-full shadow-md"
+  >
+    {isWishlisted ? (
+      <FaHeart className="text-red-500 text-xl" />
+    ) : (
+      <FaRegHeart className="text-gray-500 text-xl" />
+    )}
+  </button>
+</div>
 
 <div className="p-5">
 

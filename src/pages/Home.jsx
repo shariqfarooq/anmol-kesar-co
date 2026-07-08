@@ -4,13 +4,25 @@ import FeaturedCategories from "../components/FeaturedCategories";
 import FeaturedProducts from "../components/FeaturedProducts";
 
 
-const Home = ({cartItems,setCartItems}) => {
+const Home = ({
+  cartItems,
+  setCartItems,
+  wishlist,
+  setWishlist,
+}) => {
   return (
     <>
-      <Navbar cartItems={cartItems}/>
+      <Navbar
+  cartItems={cartItems}
+  wishlist={wishlist}
+/>
       <Hero/>
       <FeaturedCategories />
-       <FeaturedProducts setCartItems={setCartItems} />
+       <FeaturedProducts
+  setCartItems={setCartItems}
+  wishlist={wishlist}
+  setWishlist={setWishlist}
+/>
 
     </>
   );

@@ -1,7 +1,11 @@
 import products from "../data/products";
 import ProductCard from "./ProductCard";
 
-const FeaturedProducts = ({setCartItems}) => {
+const FeaturedProducts = ({
+  setCartItems,
+  wishlist,
+  setWishlist,
+}) => {
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
 
@@ -16,12 +20,13 @@ const FeaturedProducts = ({setCartItems}) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
 
         {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            setCartItems={setCartItems}
-
-          />
+       <ProductCard
+  key={product.id}
+  product={product}
+  setCartItems={setCartItems}
+  wishlist={wishlist}
+  setWishlist={setWishlist}
+/>
         ))}
 
       </div>

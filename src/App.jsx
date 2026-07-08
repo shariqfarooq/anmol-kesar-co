@@ -7,8 +7,12 @@ import Cart from "./pages/Cart";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import ProductDetails from "./pages/ProductDetails";
-
+import Wishlist from "./pages/Wishlist";
 function App() {
+  const [wishlist, setWishlist] = useState(() => {
+  const savedWishlist = localStorage.getItem("wishlist");
+  return savedWishlist ? JSON.parse(savedWishlist) : [];
+});
   const [cartItems, setCartItems] = useState(()=>{
       const savedCart = localStorage.getItem("cart");
   return savedCart ? JSON.parse(savedCart) : [];
@@ -16,24 +20,32 @@ function App() {
   useEffect(() => {
   localStorage.setItem("cart", JSON.stringify(cartItems));
 }, [cartItems]);
+useEffect(() => {
+  localStorage.setItem("wishlist", JSON.stringify(wishlist));
+}, [wishlist]);
 
   return (
+    
     <Routes>
       <Route
         path="/"
         element={
-          <Home
-            cartItems={cartItems}
-            setCartItems={setCartItems}
-          />
+         <Home
+  cartItems={cartItems}
+  setCartItems={setCartItems}
+  wishlist={wishlist}
+  setWishlist={setWishlist}
+/>
         }
       />
 
-      <Route
+<Route
   path="/shop"
   element={
     <Shop
       setCartItems={setCartItems}
+      wishlist={wishlist}
+      setWishlist={setWishlist}
     />
   }
 />
@@ -52,6 +64,16 @@ function App() {
   element={
     <ProductDetails
       cartItems={cartItems}
+      setCartItems={setCartItems}
+    />
+  }
+/>
+<Route
+  path="/wishlist"
+  element={
+    <Wishlist
+      wishlist={wishlist}
+      setWishlist={setWishlist}
       setCartItems={setCartItems}
     />
   }

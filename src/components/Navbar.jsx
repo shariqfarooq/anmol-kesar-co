@@ -1,9 +1,14 @@
 import { NavLink } from "react-router-dom";
-import { FaShoppingCart, FaSearch, FaUser } from "react-icons/fa";
+import {
+  FaShoppingCart,
+  FaSearch,
+  FaUser,
+  FaHeart,
+} from "react-icons/fa";
 import logo from "../assets/logo.png";
 
 
-const Navbar = ({cartItems}) => {
+const Navbar = ({cartItems, wishlist }) => {
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6">
@@ -96,7 +101,13 @@ const Navbar = ({cartItems}) => {
             <FaSearch className="text-xl cursor-pointer hover:text-green-700" />
 
             <FaUser className="text-xl cursor-pointer hover:text-green-700" />
+<NavLink to="/wishlist" className="relative cursor-pointer">
+  <FaHeart className="text-xl hover:text-red-500" />
 
+  <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs px-1">
+    {wishlist.length}
+  </span>
+</NavLink>
             <NavLink to="/cart" className="relative cursor-pointer">
   <FaShoppingCart className="text-xl hover:text-green-700" />
 
