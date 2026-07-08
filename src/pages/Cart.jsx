@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 const Cart = ({ cartItems, setCartItems}) =>{
 
 
@@ -120,7 +121,14 @@ const decreaseQuantity = (id) => {
             </h2>
             
           </div>
-
+<div className="mt-8 text-right">
+  <Link
+    to="/checkout"
+    className="bg-green-700 text-white px-8 py-3 rounded-lg hover:bg-green-800 transition"
+  >
+    Proceed to Checkout
+  </Link>
+</div>
 
         </div>
       )}

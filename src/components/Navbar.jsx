@@ -1,37 +1,49 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate} from "react-router-dom";
 import {
   FaShoppingCart,
   FaSearch,
   FaUser,
   FaHeart,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
+import { useState } from "react";
 import logo from "../assets/logo.png";
 
-
-const Navbar = ({cartItems, wishlist }) => {
+const Navbar = ({
+  cartItems,
+  wishlist,
+  search,
+  setSearch,
+}) => {
+  
+  const [menuOpen, setMenuOpen] = useState(false);
+const navigate = useNavigate();
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="bg-white shadow-md sticky top-0 z-50 relative">
       <div className="max-w-7xl mx-auto px-6">
 
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-20 gap-8">
 
           {/* Logo */}
-          <div>
-            
-              <img src={logo} alt="logo"className="w-80 h-50 justify-between pt-10 pr-20"/>
-            {/* <p className="text-xs text-gray-500">
-              Premium Dry Fruits
-            </p> */}
-          </div>
+          <NavLink to="/">
+            <img
+              src={logo}
+              alt="Saffron Home"
+              className="h-14 w-auto"
+            />
+          </NavLink>
 
-          {/* Menu */}
-          <ul className="hidden md:flex items-center gap-8 font-medium">
+          {/* Desktop Menu */}
+          <ul className="hidden lg:flex items-center gap-6 font-medium text-gray-700">
 
             <li>
               <NavLink
                 to="/"
                 className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
+                  isActive
+                    ? "text-green-700 font-bold"
+                    : "transition-colors duration-300 hover:text-green-700"
                 }
               >
                 Home
@@ -42,7 +54,9 @@ const Navbar = ({cartItems, wishlist }) => {
               <NavLink
                 to="/shop"
                 className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
+                  isActive
+                    ? "text-green-700 font-bold"
+                    : "transition-colors duration-300 hover:text-green-700"
                 }
               >
                 Shop
@@ -51,31 +65,11 @@ const Navbar = ({cartItems, wishlist }) => {
 
             <li>
               <NavLink
-                to="/categories"
-                className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
-                }
-              >
-                Categories
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
-                to="/giftpacks"
-                className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
-                }
-              >
-                Gift Packs
-              </NavLink>
-            </li>
-
-            <li>
-              <NavLink
                 to="/about"
                 className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
+                  isActive
+                    ? "text-green-700 font-bold"
+                    : "transition-colors duration-300 hover:text-green-700"
                 }
               >
                 About
@@ -86,7 +80,9 @@ const Navbar = ({cartItems, wishlist }) => {
               <NavLink
                 to="/contact"
                 className={({ isActive }) =>
-                  isActive ? "text-green-700 font-bold" : "hover:text-green-700"
+                  isActive
+                    ? "text-green-700 font-bold"
+                    : "transition-colors duration-300 hover:text-green-700"
                 }
               >
                 Contact
@@ -95,30 +91,117 @@ const Navbar = ({cartItems, wishlist }) => {
 
           </ul>
 
+          {/* Search Bar */}
+          <div className="hidden lg:flex items-center bg-gray-100 rounded-full px-4 py-2 w-80">
+            <FaSearch className="text-gray-500 mr-2" />
+
+           <input
+  type="text"
+  placeholder="Search products..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter") {
+      navigate("/shop");
+    }
+  }}
+  className="bg-transparent outline-none w-full"
+/>
+          </div>
+
           {/* Icons */}
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3">
 
-            <FaSearch className="text-xl cursor-pointer hover:text-green-700" />
+            {/* User */}
+            <button className="p-2 rounded-full hover:bg-gray-100 transition">
+              <FaUser className="text-xl" />
+            </button>
 
-            <FaUser className="text-xl cursor-pointer hover:text-green-700" />
-<NavLink to="/wishlist" className="relative cursor-pointer">
-  <FaHeart className="text-xl hover:text-red-500" />
+            {/* Wishlist */}
+            <NavLink
+              to="/wishlist"
+              className="relative p-2 rounded-full hover:bg-gray-100 transition"
+            >
+              <FaHeart className="text-xl hover:text-red-500" />
 
-  <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs px-1">
-    {wishlist.length}
-  </span>
-</NavLink>
-            <NavLink to="/cart" className="relative cursor-pointer">
-  <FaShoppingCart className="text-xl hover:text-green-700" />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+                  {wishlist.length}
+                </span>
+              )}
+            </NavLink>
 
-  <span className="absolute -top-2 -right-2 bg-green-700 text-white rounded-full text-xs px-1">
-    {cartItems.length}
-  </span>
-</NavLink>
+            {/* Cart */}
+            <NavLink
+              to="/cart"
+              className="relative p-2 rounded-full hover:bg-gray-100 transition"
+            >
+              <FaShoppingCart className="text-xl hover:text-green-700" />
+
+              {cartItems.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-green-700 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+                  {cartItems.length}
+                </span>
+              )}
+            </NavLink>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <button onClick={() => setMenuOpen(!menuOpen)}>
+                {menuOpen ? (
+                  <FaTimes className="text-2xl" />
+                ) : (
+                  <FaBars className="text-2xl" />
+                )}
+              </button>
+            </div>
 
           </div>
 
         </div>
+
+        {/* Mobile Menu */}
+        {menuOpen && (
+          <ul className="lg:hidden flex flex-col gap-4 py-5 font-medium border-t">
+
+            <li>
+              <NavLink to="/" onClick={() => setMenuOpen(false)}>
+                Home
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/shop" onClick={() => setMenuOpen(false)}>
+                Shop
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/about" onClick={() => setMenuOpen(false)}>
+                About
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
+                Contact
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/wishlist" onClick={() => setMenuOpen(false)}>
+                Wishlist
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink to="/cart" onClick={() => setMenuOpen(false)}>
+                Cart
+              </NavLink>
+            </li>
+
+          </ul>
+        )}
 
       </div>
     </nav>

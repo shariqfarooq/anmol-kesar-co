@@ -29,5 +29,6 @@ const Categories = [
         name: "Honey",
         image: honey,
     },
+      
 ]
 export default Categories;

@@ -9,12 +9,16 @@ const Home = ({
   setCartItems,
   wishlist,
   setWishlist,
+  search,
+  setSearch,
 }) => {
   return (
     <>
-      <Navbar
+  <Navbar
   cartItems={cartItems}
   wishlist={wishlist}
+  search={search}
+  setSearch={setSearch}
 />
       <Hero/>
       <FeaturedCategories />
