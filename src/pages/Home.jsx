@@ -22,7 +22,8 @@ const Home = ({
 />
       <Hero/>
       <FeaturedCategories />
-       <FeaturedProducts
+
+<FeaturedProducts
   setCartItems={setCartItems}
   wishlist={wishlist}
   setWishlist={setWishlist}

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import imageMap from "../data/imageMap";
 
 const Wishlist = ({ wishlist, setWishlist, setCartItems }) => {
   const removeFromWishlist = (id) => {
@@ -6,17 +7,24 @@ const Wishlist = ({ wishlist, setWishlist, setCartItems }) => {
   };
 const addToCart = (item) => {
   setCartItems((prev) => {
-    const existing = prev.find((p) => p.id === item.id);
-
+const existing = prev.find(
+  (p) => p.id === item.id
+);
     if (existing) {
-      return prev.map((p) =>
-        p.id === item.id
-          ? { ...p, quantity: p.quantity + 1 }
-          : p
-      );
+ return prev.map((p) =>
+  p.id === item.id
+    ? { ...p, quantity: p.quantity + 1 }
+    : p
+);
     }
 
-    return [...prev, { ...item, quantity: 1 }];
+    return [
+  ...prev,
+{
+  ...item,
+  quantity: 1,
+}
+];
   });
 
   setWishlist((prev) =>
@@ -42,7 +50,7 @@ const addToCart = (item) => {
             >
               <Link to={`/product/${item.id}`}>
                 <img
-                  src={item.image}
+                  src={imageMap[item.image]}
                   alt={item.name}
                   className="w-full h-52 object-cover rounded-lg"
                 />
@@ -53,8 +61,8 @@ const addToCart = (item) => {
               </Link>
 
               <p className="text-green-700 font-bold mt-2">
-                ₹{item.price}
-              </p>
+  ₹{item.price}
+</p>
 
               <div className="flex gap-3 mt-5">
                 {/* <button

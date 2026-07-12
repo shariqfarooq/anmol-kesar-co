@@ -1,4 +1,47 @@
-import products from "../data/products";
+// import products from "../data/products";
+// import ProductCard from "./ProductCard";
+
+// const FeaturedProducts = ({
+//   setCartItems,
+//   wishlist,
+//   setWishlist,
+// }) => {
+//   const featuredProducts = products.slice(0, 4);
+
+//   return (
+//     <section className="max-w-7xl mx-auto px-6 py-20">
+//       <div className="text-center mb-12">
+//         <p className="text-green-700 font-semibold uppercase tracking-widest">
+//           Featured Collection
+//         </p>
+
+//         <h2 className="text-4xl font-bold mt-2">
+//           Our Best Products
+//         </h2>
+
+//         <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+//           Carefully selected premium Kashmiri products with
+//           exceptional quality and authentic taste.
+//         </p>
+//       </div>
+
+//       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+//         {featuredProducts.map((product) => (
+//           <ProductCard
+//             key={product.id}
+//             product={product}
+//             setCartItems={setCartItems}
+//             wishlist={wishlist}
+//             setWishlist={setWishlist}
+//           />
+//         ))}
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default FeaturedProducts;
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 
 const FeaturedProducts = ({
@@ -6,31 +49,45 @@ const FeaturedProducts = ({
   wishlist,
   setWishlist,
 }) => {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/products")
+      .then((response) => response.json())
+      .then((data) => setProducts(data))
+      .catch((error) => console.error(error));
+  }, []);
+
+  const featuredProducts = products.slice(0, 4);
+
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
+    <section className="max-w-7xl mx-auto px-6 py-20">
+      <div className="text-center mb-12">
+        <p className="text-green-700 font-semibold uppercase tracking-widest">
+          Featured Collection
+        </p>
 
-      <h2 className="text-4xl font-bold text-center text-green-700">
-        Featured Products
-      </h2>
+        <h2 className="text-4xl font-bold mt-2">
+          Our Best Products
+        </h2>
 
-      <p className="text-center text-gray-500 mt-3">
-        Handpicked premium products from Kashmir
-      </p>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
-
-        {products.map((product) => (
-       <ProductCard
-  key={product.id}
-  product={product}
-  setCartItems={setCartItems}
-  wishlist={wishlist}
-  setWishlist={setWishlist}
-/>
-        ))}
-
+        <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+          Carefully selected premium Kashmiri products with
+          exceptional quality and authentic taste.
+        </p>
       </div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {featuredProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            setCartItems={setCartItems}
+            wishlist={wishlist}
+            setWishlist={setWishlist}
+          />
+        ))}
+      </div>
     </section>
   );
 };

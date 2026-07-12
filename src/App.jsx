@@ -1,3 +1,4 @@
+import AddProduct from "./pages/AddProduct";
 import { useState, useEffect} from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -10,6 +11,9 @@ import ProductDetails from "./pages/ProductDetails";
 import Wishlist from "./pages/Wishlist";
 import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
+import Admin from "./pages/Admin";
+import EditProduct from "./pages/EditProduct";
+
 function App() {
   const [wishlist, setWishlist] = useState(() => {
   const savedWishlist = localStorage.getItem("wishlist");
@@ -83,10 +87,12 @@ useEffect(() => {
       <Route
   path="/product/:id"
   element={
-    <ProductDetails
-      cartItems={cartItems}
-      setCartItems={setCartItems}
-    />
+  <ProductDetails
+  cartItems={cartItems}
+  setCartItems={setCartItems}
+  wishlist={wishlist}
+  setWishlist={setWishlist}
+/>
   }
 />
 <Route
@@ -97,9 +103,18 @@ useEffect(() => {
       setWishlist={setWishlist}
       setCartItems={setCartItems}
     />
+    
   }
+  
+/>
+<Route path="/admin/add-product" element={<AddProduct />} />
+<Route path="/admin" element={<Admin />} />
+<Route
+  path="/admin/edit-product/:id"
+  element={<EditProduct />}
 />
     </Routes>
+    
     
   );
 }
