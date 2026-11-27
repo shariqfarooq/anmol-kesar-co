@@ -1,33 +1,51 @@
+
 import { useEffect, useState } from "react";
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
-const [orderItems, setOrderItems] = useState({});
+  const [orderItems, setOrderItems] = useState({});
+
   const user = JSON.parse(localStorage.getItem("user"));
+  const userId = user?.id;
 
   useEffect(() => {
-    if (!user) return;
+    if (!userId) return;
 
-    fetch(`http://localhost:5000/api/my-orders/${user.id}`)
+    const fetchOrders = async () => {
+      try {
+        const res = await fetch(
+          `http://localhost:5000/api/my-orders/${userId}`
+        );
 
-    
-      .then((res) => res.json())
-.then(async (data) => {
-  setOrders(data);
+        if (!res.ok) {
+          throw new Error("Failed to fetch orders");
+        }
 
-  const items = {};
+        const data = await res.json();
+        setOrders(data);
 
-  for (const order of data) {
-    const res = await fetch(
-      `http://localhost:5000/api/order-items/${order.id}`
-    );
+        const items = {};
 
-    items[order.id] = await res.json();
-  }
+        for (const order of data) {
+          const itemRes = await fetch(
+            `http://localhost:5000/api/order-items/${order.id}`
+          );
 
-  setOrderItems(items);
-})      .catch((err) => console.error(err));
-  }, []);
+          if (!itemRes.ok) {
+            throw new Error(`Failed to fetch items for order ${order.id}`);
+          }
+
+          items[order.id] = await itemRes.json();
+        }
+
+        setOrderItems(items);
+      } catch (err) {
+        console.error("Error fetching orders:", err);
+      }
+    };
+
+    fetchOrders();
+  }, [userId]);
 
   if (!user) {
     return (
@@ -97,26 +115,27 @@ const [orderItems, setOrderItems] = useState({});
               <p>
                 <strong>Address:</strong> {order.address}
               </p>
+
               <hr className="my-4" />
 
-<h3 className="font-bold text-lg mb-2">
-  Products
-</h3>
+              <h3 className="font-bold text-lg mb-2">
+                Products
+              </h3>
 
-{orderItems[order.id]?.map((item) => (
-  <div
-    key={item.id}
-    className="flex justify-between border-b py-2"
-  >
-    <span>
-      {item.product_name} × {item.quantity}
-    </span>
+              {orderItems[order.id]?.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex justify-between border-b py-2"
+                >
+                  <span>
+                    {item.product_name} × {item.quantity}
+                  </span>
 
-    <span>
-      ₹{item.price * item.quantity}
-    </span>
-  </div>
-))}
+                  <span>
+                    ₹{item.price * item.quantity}
+                  </span>
+                </div>
+              ))}
             </div>
           ))}
         </div>

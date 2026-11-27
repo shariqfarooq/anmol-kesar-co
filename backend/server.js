@@ -1,11 +1,12 @@
-
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const multer = require("multer");
 const bcrypt = require("bcrypt");
 const nodemailer = require("nodemailer");
-require("dotenv").config();
+const crypto = require("crypto");
+const { verifyToken, verifyAdmin } = require("./middleware/authMiddleware");
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -127,7 +128,8 @@ app.get("/api/products", (req, res) => {
     res.json(result);
   });
 });
-app.post("/api/products", upload.single("image"), (req, res) => {
+app.post("/api/products",   verifyToken,
+  verifyAdmin,upload.single("image"), (req, res) => {
   const {
     name,
     category,
@@ -169,7 +171,8 @@ app.post("/api/products", upload.single("image"), (req, res) => {
     }
   );
 });
-app.put("/api/products/:id", upload.single("image"), (req, res) => {
+app.put("/api/products/:id", verifyToken,
+  verifyAdmin, upload.single("image"), (req, res) => {
   const { id } = req.params;
 
   const {
@@ -245,7 +248,7 @@ app.put("/api/products/:id", upload.single("image"), (req, res) => {
     });
   });
 });
-app.delete("/api/products/:id", (req, res) => {
+app.delete("/api/products/:id", verifyToken, verifyAdmin,(req, res) => {
   const { id } = req.params;
 
   db.query(
@@ -331,7 +334,7 @@ app.post("/api/orders", (req, res) => {
     }
   );
 });
-app.get("/api/orders", (req, res) => {
+app.get("/api/orders", verifyToken, verifyAdmin,  (req, res) => {
   const sql = `
     SELECT *
     FROM orders
@@ -387,7 +390,7 @@ app.get("/api/order-items/:orderId", (req, res) => {
     res.json(result);
   });
 });
-app.put("/api/orders/:id", (req, res) => {
+app.put("/api/orders/:id",  verifyToken, verifyAdmin, (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
 
@@ -409,7 +412,7 @@ app.put("/api/orders/:id", (req, res) => {
     });
   });
 });
-app.delete("/api/orders/:id", (req, res) => {
+app.delete("/api/orders/:id", verifyToken, verifyAdmin, (req, res) => {
   const { id } = req.params;
 
   db.query(
@@ -440,7 +443,7 @@ app.delete("/api/orders/:id", (req, res) => {
     }
   );
 });
-app.get("/api/dashboard", (req, res) => {
+app.get("/api/dashboard",  verifyToken, verifyAdmin,(req, res) => {
   const dashboard = {};
 
   db.query(
@@ -703,86 +706,287 @@ app.put("/api/change-password", async (req, res) => {
     );
   });
 });
-app.put("/api/forgot-password", async (req, res) => {
-  const { email, newPassword } = req.body;
 
-  const sql = "SELECT * FROM users WHERE email = ?";
+/* ===========================
+   FORGOT PASSWORD - SEND OTP
+=========================== */
 
-  db.query(sql, [email], async (err, result) => {
-    if (err) {
-      return res.status(500).json({
-        message: "Database Error",
-      });
-    }
+app.post("/api/forgot-password/send-otp", async (req, res) => {
+  const email = req.body.email?.trim().toLowerCase();
 
-    if (result.length === 0) {
-      return res.status(404).json({
-        message: "Email not found",
-      });
-    }
-
-    try {
-      const hashedPassword = await bcrypt.hash(newPassword, 10);
-
-      db.query(
-        "UPDATE users SET password = ? WHERE email = ?",
-        [hashedPassword, email],
-        (err2) => {
-          if (err2) {
-            return res.status(500).json({
-              message: "Error updating password",
-            });
-          }
-
-          res.json({
-            message: "Password reset successfully",
-          });
-        }
-      );
-    } catch (error) {
-      console.error(error);
-
-      res.status(500).json({
-        message: "Server Error",
-      });
-    }
-  });
-});
-app.get("/api/user-dashboard/:userId", (req, res) => {
-  const { userId } = req.params;
-
-  const dashboard = {};
+  if (!email) {
+    return res.status(400).json({
+      message: "Email is required",
+    });
+  }
 
   db.query(
-    "SELECT COUNT(*) AS totalOrders FROM orders WHERE user_id = ?",
-    [userId],
-    (err, orders) => {
+    "SELECT id FROM users WHERE email = ?",
+    [email],
+    async (err, users) => {
       if (err) {
         return res.status(500).json({
           message: "Database Error",
         });
       }
 
-      dashboard.totalOrders = orders[0].totalOrders;
+      // Use a generic response to avoid revealing registered emails.
+      if (users.length === 0) {
+        return res.json({
+          message: "If this email is registered, an OTP will be sent.",
+        });
+      }
 
       db.query(
-        "SELECT created_at FROM users WHERE id = ?",
-        [userId],
-        (err2, user) => {
-          if (err2) {
+        "SELECT last_sent_at FROM password_reset_otps WHERE email = ?",
+        [email],
+        async (err, existing) => {
+          if (err) {
             return res.status(500).json({
               message: "Database Error",
             });
           }
 
-          dashboard.memberSince = user[0].created_at;
+          if (existing.length > 0) {
+            const lastSent = new Date(existing[0].last_sent_at).getTime();
 
-          res.json(dashboard);
+            if (Date.now() - lastSent < 60000) {
+              return res.status(429).json({
+                message: "Please wait one minute before requesting another OTP.",
+              });
+            }
+          }
+
+          const otp = crypto.randomInt(100000, 1000000).toString();
+          const otpHash = crypto
+            .createHash("sha256")
+            .update(otp)
+            .digest("hex");
+
+          db.query(
+            `INSERT INTO password_reset_otps
+             (email, otp_hash, expires_at, attempts, last_sent_at,
+              reset_token_hash, reset_token_expires_at)
+             VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 5 MINUTE), 0, NOW(), NULL, NULL)
+             ON DUPLICATE KEY UPDATE
+             otp_hash = VALUES(otp_hash),
+             expires_at = VALUES(expires_at),
+             attempts = 0,
+             last_sent_at = NOW(),
+             reset_token_hash = NULL,
+             reset_token_expires_at = NULL`,
+            [email, otpHash],
+            async (err) => {
+              if (err) {
+                console.error(err);
+                return res.status(500).json({
+                  message: "Unable to generate OTP",
+                });
+              }
+
+              try {
+                await transporter.sendMail({
+                  from: process.env.EMAIL_USER,
+                  to: email,
+                  subject: "Anmol Kesar Co. - Password Reset OTP",
+                  text: `Your password reset OTP is ${otp}.
+
+It is valid for 5 minutes.
+
+Do not share this OTP with anyone.`,
+                });
+
+                return res.json({
+                  message: "If this email is registered, an OTP will be sent.",
+                });
+              } catch (error) {
+                console.error("OTP email error:", error);
+
+                db.query(
+                  "DELETE FROM password_reset_otps WHERE email = ?",
+                  [email]
+                );
+
+                return res.status(500).json({
+                  message: "Unable to send OTP. Please try again.",
+                });
+              }
+            }
+          );
         }
       );
     }
   );
 });
+
+
+/* ===========================
+   VERIFY OTP
+=========================== */
+
+app.post("/api/forgot-password/verify-otp", (req, res) => {
+  const email = req.body.email?.trim().toLowerCase();
+  const otp = String(req.body.otp || "");
+
+  if (!email || !/^\d{6}$/.test(otp)) {
+    return res.status(400).json({
+      message: "Enter a valid 6-digit OTP",
+    });
+  }
+
+  const otpHash = crypto
+    .createHash("sha256")
+    .update(otp)
+    .digest("hex");
+
+  db.query(
+    `SELECT * FROM password_reset_otps
+ WHERE email = ?
+ AND expires_at > NOW()
+ AND otp_hash != ''`,
+    [email],
+    (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database Error",
+        });
+      }
+
+      if (result.length === 0) {
+        return res.status(400).json({
+          message: "OTP expired or invalid. Request a new OTP.",
+        });
+      }
+
+      const record = result[0];
+
+      if (record.attempts >= 5) {
+        return res.status(429).json({
+          message: "Too many incorrect attempts. Request a new OTP.",
+        });
+      }
+
+      if (record.otp_hash !== otpHash) {
+        db.query(
+          "UPDATE password_reset_otps SET attempts = attempts + 1 WHERE email = ?",
+          [email]
+        );
+
+        return res.status(400).json({
+          message: "Incorrect OTP",
+        });
+      }
+
+      const resetToken = crypto.randomBytes(32).toString("hex");
+
+      const resetTokenHash = crypto
+        .createHash("sha256")
+        .update(resetToken)
+        .digest("hex");
+
+      db.query(
+        `UPDATE password_reset_otps
+         SET reset_token_hash = ?,
+             reset_token_expires_at = DATE_ADD(NOW(), INTERVAL 10 MINUTE),
+             otp_hash = ''
+         WHERE email = ?`,
+        [resetTokenHash, email],
+        (err) => {
+          if (err) {
+            return res.status(500).json({
+              message: "Verification failed",
+            });
+          }
+
+          res.json({
+            message: "Email verified successfully",
+            resetToken,
+          });
+        }
+      );
+    }
+  );
+});
+
+
+/* ===========================
+   RESET PASSWORD
+=========================== */
+
+app.post("/api/forgot-password/reset", async (req, res) => {
+  const email = req.body.email?.trim().toLowerCase();
+  const { resetToken, newPassword } = req.body;
+
+  if (!email || !resetToken || !newPassword) {
+    return res.status(400).json({
+      message: "All fields are required",
+    });
+  }
+
+  if (newPassword.length < 8) {
+    return res.status(400).json({
+      message: "Password must contain at least 8 characters",
+    });
+  }
+
+  const resetTokenHash = crypto
+    .createHash("sha256")
+    .update(resetToken)
+    .digest("hex");
+
+  db.query(
+    `SELECT * FROM password_reset_otps
+     WHERE email = ?
+     AND reset_token_hash = ?
+     AND reset_token_expires_at > NOW()`,
+    [email, resetTokenHash],
+    async (err, result) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database Error",
+        });
+      }
+
+      if (result.length === 0) {
+        return res.status(400).json({
+          message: "Verification expired. Please verify your email again.",
+        });
+      }
+
+      try {
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+        db.query(
+          "UPDATE users SET password = ? WHERE email = ?",
+          [hashedPassword, email],
+          (err) => {
+            if (err) {
+              return res.status(500).json({
+                message: "Error updating password",
+              });
+            }
+
+            db.query(
+              "DELETE FROM password_reset_otps WHERE email = ?",
+              [email]
+            );
+
+            res.json({
+              message: "Password reset successfully. Please login.",
+            });
+          }
+        );
+      } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+          message: "Server Error",
+        });
+      }
+    }
+  );
+});
+
 app.post("/api/wishlist", (req, res) => {
   const { user_id, product_id } = req.body;
 

@@ -1,18 +1,26 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 const Profile = () => {
   const [profile, setProfile] = useState(null);
 
   const user = JSON.parse(localStorage.getItem("user"));
+  const userId = user?.id;
 
   useEffect(() => {
-    if (!user) return;
+    if (!userId) return;
 
-    fetch(`http://localhost:5000/api/profile/${user.id}`)
-      .then((res) => res.json())
+    fetch(`http://localhost:5000/api/profile/${userId}`)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch profile");
+        }
+        return res.json();
+      })
       .then((data) => setProfile(data))
-      .catch((err) => console.error(err));
-  }, []);
+      .catch((err) => console.error("Profile error:", err));
+  }, [userId]);
 
   if (!user) {
     return (
@@ -41,7 +49,6 @@ const Profile = () => {
         </h1>
 
         <div className="space-y-5 text-lg">
-
           <p>
             <strong>Name:</strong> {profile.name}
           </p>
@@ -66,24 +73,26 @@ const Profile = () => {
             <strong>Member Since:</strong>{" "}
             {new Date(profile.created_at).toLocaleDateString()}
           </p>
-
         </div>
-<div className="mt-8">
- <Link
-  to="/dashboard/edit-profile"
-  className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800"
->
-  Edit Profile
-</Link>
-</div>
-<div className="mt-5">
-<Link
-  to="/dashboard/change-password"
-  className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
->
-  Change Password
-</Link>
-</div>
+
+        <div className="mt-8">
+          <Link
+            to="/dashboard/edit-profile"
+            className="bg-green-700 text-white px-6 py-3 rounded-lg hover:bg-green-800"
+          >
+            Edit Profile
+          </Link>
+        </div>
+
+        <div className="mt-5">
+          <Link
+            to="/dashboard/change-password"
+            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
+          >
+            Change Password
+          </Link>
+        </div>
+
       </div>
     </div>
   );

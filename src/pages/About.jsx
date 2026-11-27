@@ -1,10 +1,8 @@
 
-import React from "react";
 import {
   Leaf,
   Heart,
   ShieldCheck,
-  ShoppingBag,
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
@@ -42,7 +40,6 @@ const About = () => {
 
       {/* Introduction */}
       <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
-
         <div>
           <p className="text-[#B58B3D] uppercase tracking-widest text-sm font-semibold mb-3">
             Our Identity
@@ -91,7 +88,6 @@ const About = () => {
       {/* Our Story */}
       <section className="bg-white py-20">
         <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-
           <div className="order-2 md:order-1">
             <img
               src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
@@ -127,7 +123,6 @@ const About = () => {
 
       {/* What We Offer */}
       <section className="max-w-7xl mx-auto px-6 py-20">
-
         <div className="text-center mb-14">
           <p className="text-[#B58B3D] uppercase tracking-widest text-sm font-semibold mb-3">
             Discover Our Collection
@@ -144,86 +139,59 @@ const About = () => {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          {[
+            {
+              title: "Premium Kashmiri Saffron",
+              description: "Carefully selected saffron known for its distinctive aroma, colour and flavour.",
+              image: "https://images.unsplash.com/photo-1603903631889-b5f3ba4c0c10?w=700",
+              alt: "Saffron",
+            },
+            {
+              title: "Premium Dry Fruits",
+              description: "Almonds, walnuts, cashews, pistachios, raisins and other favourites.",
+              image: "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=700",
+              alt: "Almonds and nuts",
+            },
+            {
+              title: "Quality Selection",
+              description: "Products chosen with attention to freshness, quality and customer satisfaction.",
+              image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=700",
+              alt: "Fresh food ingredients",
+            },
+            {
+              title: "Convenient Shopping",
+              description: "An easy and reliable online shopping experience from the comfort of your home.",
+              image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700",
+              alt: "Online shopping",
+            },
+          ].map((product) => (
+            <div
+              key={product.title}
+              className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group"
+            >
+              <img
+                src={product.image}
+                alt={product.alt}
+                className="h-52 w-full object-cover group-hover:scale-105 transition duration-500"
+              />
 
-          {/* Saffron */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group">
-            <img
-              src="https://images.unsplash.com/photo-1603903631889-b5f3ba4c0c10?w=700"
-              alt="Saffron"
-              className="h-52 w-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div className="p-6">
-              <h3 className="text-xl font-bold mb-3">
-                Premium Kashmiri Saffron
-              </h3>
-              <p className="text-gray-600 leading-7 text-sm">
-                Carefully selected saffron known for its distinctive
-                aroma, colour and flavour.
-              </p>
+              <div className="p-6">
+                <h3 className="text-xl font-bold mb-3">
+                  {product.title}
+                </h3>
+
+                <p className="text-gray-600 leading-7 text-sm">
+                  {product.description}
+                </p>
+              </div>
             </div>
-          </div>
-
-          {/* Almonds */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group">
-            <img
-              src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=700"
-              alt="Almonds and nuts"
-              className="h-52 w-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div className="p-6">
-              <h3 className="text-xl font-bold mb-3">
-                Premium Dry Fruits
-              </h3>
-              <p className="text-gray-600 leading-7 text-sm">
-                Almonds, walnuts, cashews, pistachios, raisins and
-                other favourites.
-              </p>
-            </div>
-          </div>
-
-          {/* Quality */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group">
-            <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
-              alt="Fresh food ingredients"
-              className="h-52 w-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div className="p-6">
-              <h3 className="text-xl font-bold mb-3">
-                Quality Selection
-              </h3>
-              <p className="text-gray-600 leading-7 text-sm">
-                Products chosen with attention to freshness,
-                quality and customer satisfaction.
-              </p>
-            </div>
-          </div>
-
-          {/* Shopping */}
-          <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition group">
-            <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700"
-              alt="Online shopping"
-              className="h-52 w-full object-cover group-hover:scale-105 transition duration-500"
-            />
-            <div className="p-6">
-              <h3 className="text-xl font-bold mb-3">
-                Convenient Shopping
-              </h3>
-              <p className="text-gray-600 leading-7 text-sm">
-                An easy and reliable online shopping experience
-                from the comfort of your home.
-              </p>
-            </div>
-          </div>
-
+          ))}
         </div>
       </section>
 
       {/* Our Mission */}
       <section className="bg-[#17291F] py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
-
           <Heart className="text-[#D6B36A] mx-auto mb-6" size={45} />
 
           <p className="text-[#D6B36A] uppercase tracking-widest text-sm font-semibold mb-4">
@@ -240,53 +208,49 @@ const About = () => {
             while maintaining our commitment to quality, honesty
             and customer satisfaction.
           </p>
-
         </div>
       </section>
 
       {/* Why Choose Us */}
       <section className="max-w-7xl mx-auto px-6 py-20">
-
         <div className="text-center mb-12">
           <p className="text-[#B58B3D] uppercase tracking-widest text-sm font-semibold mb-3">
-            The Saffron Home Difference
+            The Anmol Kesar Co. Difference
           </p>
 
           <h2 className="text-3xl md:text-4xl font-bold">
-            Why Choose Saffron Home?
+            Why Choose Anmol Kesar Co.?
           </h2>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-
           {[
             "A Kashmir-inspired brand",
             "Carefully selected products",
             "Focus on quality and customer satisfaction",
             "Convenient online shopping",
             "Customer-focused service",
-          ].map((item, index) => (
+          ].map((item) => (
             <div
-              key={index}
+              key={item}
               className="bg-white p-6 rounded-xl shadow-sm text-center hover:shadow-lg transition"
             >
               <CheckCircle2
                 className="text-[#C49A45] mx-auto mb-4"
                 size={35}
               />
+
               <p className="font-semibold text-[#17291F] leading-6">
                 {item}
               </p>
             </div>
           ))}
-
         </div>
       </section>
 
       {/* Our Promise */}
       <section className="bg-[#EDE7D8] py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
-
           <ShieldCheck className="text-[#B58B3D] mx-auto mb-6" size={48} />
 
           <p className="text-[#B58B3D] uppercase tracking-widest text-sm font-semibold mb-3">
@@ -298,7 +262,7 @@ const About = () => {
           </h2>
 
           <p className="text-gray-600 leading-8 text-lg">
-            At Saffron Home, every product represents our passion
+            At Anmol Kesar Co., every product represents our passion
             for quality and our pride in Kashmir's rich heritage.
           </p>
 
@@ -312,9 +276,8 @@ const About = () => {
           </p>
 
           <h3 className="text-2xl font-bold text-[#B58B3D] mt-5">
-            Saffron Home – A Taste of Kashmir.
+            Anmol Kesar Co. – A Taste of Kashmir.
           </h3>
-
         </div>
       </section>
 
