@@ -1,4 +1,4 @@
-import { NavLink, useNavigate} from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaShoppingCart,
   FaSearch,
@@ -16,9 +16,9 @@ const Navbar = ({
   search,
   setSearch,
 }) => {
-  
   const [menuOpen, setMenuOpen] = useState(false);
-const navigate = useNavigate();
+  const navigate = useNavigate();
+
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50 relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -43,7 +43,7 @@ const navigate = useNavigate();
                 className={({ isActive }) =>
                   isActive
                     ? "text-green-700 font-bold"
-                    : "transition-colors duration-300 hover:text-green-700"
+                    : "hover:text-green-700 transition"
                 }
               >
                 Home
@@ -56,7 +56,7 @@ const navigate = useNavigate();
                 className={({ isActive }) =>
                   isActive
                     ? "text-green-700 font-bold"
-                    : "transition-colors duration-300 hover:text-green-700"
+                    : "hover:text-green-700 transition"
                 }
               >
                 Shop
@@ -69,7 +69,7 @@ const navigate = useNavigate();
                 className={({ isActive }) =>
                   isActive
                     ? "text-green-700 font-bold"
-                    : "transition-colors duration-300 hover:text-green-700"
+                    : "hover:text-green-700 transition"
                 }
               >
                 About
@@ -82,44 +82,60 @@ const navigate = useNavigate();
                 className={({ isActive }) =>
                   isActive
                     ? "text-green-700 font-bold"
-                    : "transition-colors duration-300 hover:text-green-700"
+                    : "hover:text-green-700 transition"
                 }
               >
                 Contact
               </NavLink>
             </li>
 
+            <li>
+              <NavLink
+                to="/dashboard/orders"
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-green-700 font-bold"
+                    : "hover:text-green-700 transition"
+                }
+              >
+                My Orders
+              </NavLink>
+            </li>
+
           </ul>
 
-          {/* Search Bar */}
+          {/* Search */}
           <div className="hidden lg:flex items-center bg-gray-100 rounded-full px-4 py-2 w-80">
             <FaSearch className="text-gray-500 mr-2" />
 
-           <input
-  type="text"
-  placeholder="Search products..."
-  value={search}
-  onChange={(e) => setSearch(e.target.value)}
-  onKeyDown={(e) => {
-    if (e.key === "Enter") {
-      navigate("/shop");
-    }
-  }}
-  className="bg-transparent outline-none w-full"
-/>
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  navigate("/shop");
+                }
+              }}
+              className="bg-transparent outline-none w-full"
+            />
           </div>
 
           {/* Icons */}
           <div className="flex items-center gap-3">
 
-            {/* User */}
-            <button className="p-2 rounded-full hover:bg-gray-100 transition">
+            {/* Profile */}
+            <NavLink
+              to="/dashboard/profile"
+              className="p-2 rounded-full hover:bg-gray-100 transition"
+            >
               <FaUser className="text-xl" />
-            </button>
+            </NavLink>
 
             {/* Wishlist */}
             <NavLink
-              to="/wishlist"
+              to="/dashboard/wishlist"
               className="relative p-2 rounded-full hover:bg-gray-100 transition"
             >
               <FaHeart className="text-xl hover:text-red-500" />
@@ -145,7 +161,7 @@ const navigate = useNavigate();
               )}
             </NavLink>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu */}
             <div className="lg:hidden">
               <button onClick={() => setMenuOpen(!menuOpen)}>
                 {menuOpen ? (
@@ -189,8 +205,29 @@ const navigate = useNavigate();
             </li>
 
             <li>
-              <NavLink to="/wishlist" onClick={() => setMenuOpen(false)}>
+              <NavLink
+                to="/dashboard/orders"
+                onClick={() => setMenuOpen(false)}
+              >
+                My Orders
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/dashboard/wishlist"
+                onClick={() => setMenuOpen(false)}
+              >
                 Wishlist
+              </NavLink>
+            </li>
+
+            <li>
+              <NavLink
+                to="/dashboard/profile"
+                onClick={() => setMenuOpen(false)}
+              >
+                My Profile
               </NavLink>
             </li>
 

@@ -1,4 +1,3 @@
-import imageMap from "../data/imageMap";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -62,7 +61,7 @@ const handleDelete = async (id) => {
     <tr key={product.id} className="border-b">
       <td className="p-3">
         <img
-          src={imageMap[product.image]}
+          src={`http://localhost:5000/images/${product.image}`}
           alt={product.name}
           className="w-16 h-16 object-cover rounded"
         />

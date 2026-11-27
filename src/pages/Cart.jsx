@@ -6,19 +6,16 @@ const Cart = ({ cartItems, setCartItems}) =>{
   (total, item) => total + item.price * item.quantity,
   0
 );  
-
- const removeFromCart = (id, size) => {
+const removeFromCart = (id) => {
   const updatedCart = cartItems.filter(
-    (item) =>
-      !(item.id === id && item.selectedSize === size)
+    (item) => item.id !== id
   );
 
   setCartItems(updatedCart);
 };
-const increaseQuantity = (id, size) => {
+const increaseQuantity = (id) => {
   const updatedCart = cartItems.map((item) =>
-  item.id === id &&
-item.selectedSize === size
+    item.id === id
       ? { ...item, quantity: item.quantity + 1 }
       : item
   );
@@ -26,11 +23,10 @@ item.selectedSize === size
   setCartItems(updatedCart);
 };
 
-const decreaseQuantity = (id, size) => {
-    const updatedCart = cartItems
+const decreaseQuantity = (id) => {
+  const updatedCart = cartItems
     .map((item) =>
-      item.id === id &&
-item.selectedSize === size
+      item.id === id
         ? { ...item, quantity: item.quantity - 1 }
         : item
     )
@@ -54,24 +50,21 @@ item.selectedSize === size
 
             
             <div
-key={`${item.id}-${item.selectedSize}`}
+key={item.id}
               className="flex items-center justify-between bg-white shadow-md rounded-xl p-5"
             >
               <div className="flex items-center gap-5">
-                <img
-                  src={item.images[0]}
-                  alt={item.name}
-                  className="w-24 h-24 object-cover rounded-lg"
-                />
+               <img
+  src={`http://localhost:5000/images/${item.image}`}
+  alt={item.name}
+  className="w-24 h-24 object-cover rounded-lg"
+/>
                 <div>
 
 
                   <h2 className="text-xl font-bold">
     {item.name}
   </h2>
-  <p className="text-gray-500">
-  Size: {item.selectedSize}
-</p>
 
   <p className="text-green-700 font-semibold">
     ₹{item.price}
@@ -81,8 +74,7 @@ key={`${item.id}-${item.selectedSize}`}
 
   <button
 onClick={() =>
-  decreaseQuantity(item.id, item.selectedSize)
-}    className="bg-gray-300 px-3 py-1 rounded hover:bg-gray-400"
+decreaseQuantity(item.id)}    className="bg-gray-300 px-3 py-1 rounded hover:bg-gray-400"
   >
     −
   </button>
@@ -93,8 +85,8 @@ onClick={() =>
 
   <button
 onClick={() =>
-  increaseQuantity(item.id, item.selectedSize)
-}    className="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800"
+increaseQuantity(item.id)}   
+ className="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-800"
   >
     +
   </button>
@@ -107,8 +99,7 @@ onClick={() =>
 
 <button
   onClick={() =>
-    removeFromCart(item.id, item.selectedSize)
-  }
+removeFromCart(item.id)  }
   className="mt-3 text-red-600 hover:underline"
 >
   Remove

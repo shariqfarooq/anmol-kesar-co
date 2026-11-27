@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import imageMap from "../data/imageMap";
-
 const Wishlist = ({ wishlist, setWishlist, setCartItems }) => {
   const removeFromWishlist = (id) => {
     setWishlist(wishlist.filter((item) => item.id !== id));
@@ -50,7 +48,7 @@ const existing = prev.find(
             >
               <Link to={`/product/${item.id}`}>
                 <img
-                  src={imageMap[item.image]}
+src={`http://localhost:5000/images/${item.image}`}
                   alt={item.name}
                   className="w-full h-52 object-cover rounded-lg"
                 />

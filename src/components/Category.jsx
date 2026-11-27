@@ -1,7 +1,5 @@
 import { Link } from "react-router-dom";
 
-...
-
 {categories.map((category) => (
   <Link
     key={category.id}

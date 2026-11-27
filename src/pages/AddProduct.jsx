@@ -2,13 +2,14 @@ import { useState } from "react";
 
 const AddProduct = () => {
   const [product, setProduct] = useState({
-    name: "",
-    category: "",
-    description: "",
-    price: "",
-    image: "",
-    rating: "",
-  });
+  name: "",
+  category: "",
+  description: "",
+  price: "",
+  rating: "",
+});
+
+const [image, setImage] = useState(null);
 
   const handleChange = (e) => {
     setProduct({
@@ -17,16 +18,26 @@ const AddProduct = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const response = await fetch("http://localhost:5000/api/products", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(product),
-    });
+  const formData = new FormData();
+
+  formData.append("name", product.name);
+  formData.append("category", product.category);
+  formData.append("description", product.description);
+  formData.append("price", product.price);
+  formData.append("rating", product.rating);
+  formData.append("image", image);
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/products",
+      {
+        method: "POST",
+        body: formData,
+      }
+    );
 
     const data = await response.json();
 
@@ -37,10 +48,15 @@ const AddProduct = () => {
       category: "",
       description: "",
       price: "",
-      image: "",
       rating: "",
     });
-  };
+
+    setImage(null);
+  } catch (error) {
+    console.error(error);
+    alert("Error adding product");
+  }
+};
 
   return (
     <div className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg mt-10">
@@ -49,26 +65,32 @@ const AddProduct = () => {
       </h2>
 
       <form onSubmit={handleSubmit} className="space-y-5">
+     <input
+  type="text"
+  name="name"
+  placeholder="Product Name"
+  value={product.name}
+  onChange={handleChange}
+  className="w-full border p-3 rounded-lg"
+  required
+/>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Product Name"
-          value={product.name}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-          required
-        />
-
-        <input
-          type="text"
-          name="category"
-          placeholder="Category"
-          value={product.category}
-          onChange={handleChange}
-          className="w-full border p-3 rounded-lg"
-          required
-        />
+<input
+  type="text"
+  name="category"
+  placeholder="Category"
+  value={product.category}
+  onChange={handleChange}
+  className="w-full border p-3 rounded-lg"
+  required
+/>
+<input
+  type="file"
+  accept="image/*"
+  onChange={(e) => setImage(e.target.files[0])}
+  className="w-full border p-3 rounded-lg"
+  required
+/>
 
         <textarea
           name="description"

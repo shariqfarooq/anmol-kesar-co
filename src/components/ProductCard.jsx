@@ -1,4 +1,4 @@
-import imageMap from "../data/imageMap";
+
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
@@ -9,17 +9,46 @@ const ProductCard = ({
   wishlist,
   setWishlist,
 }) => {
-  const isWishlisted = wishlist.some(
+const isWishlisted = wishlist.some(
   (item) => item.id === product.id
 );
 
-const toggleWishlist = () => {
+const user = JSON.parse(localStorage.getItem("user"));
+
+const toggleWishlist = async () => {
+  if (!user) {
+    alert("Please login first");
+    return;
+  }
+
   if (isWishlisted) {
+    await fetch(
+      `http://localhost:5000/api/wishlist/${user.id}/${product.id}`,
+      {
+        method: "DELETE",
+      }
+    );
+
     setWishlist(
       wishlist.filter((item) => item.id !== product.id)
     );
+
+    toast.success("Removed from wishlist");
   } else {
+    await fetch("http://localhost:5000/api/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        user_id: user.id,
+        product_id: product.id,
+      }),
+    });
+
     setWishlist([...wishlist, product]);
+
+    toast.success("Added to wishlist");
   }
 };
   return (
@@ -30,11 +59,9 @@ const toggleWishlist = () => {
 <div className="relative overflow-hidden">
   <Link to={`/product/${product.id}`}>
 <img
-  src={imageMap[product.image]}
+  src={`http://localhost:5000/images/${product.image}`}
   alt={product.name}
-  
   className="w-full h-56 object-cover transition-transform duration-300 hover:scale-105"
-  
 />
     
   </Link>
